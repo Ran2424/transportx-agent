@@ -1,0 +1,20 @@
+{
+  "manifestVersion": 2,
+  "id": "com.transportx.evidence-analysis",
+  "name": "Evidence Analysis",
+  "version": "1.0.0",
+  "type": "module",
+  "platformVersion": ">=3.24.2 <4.0.0",
+  "dependencies": [],
+  "entrypoints": {
+    "skills": ["skill/SKILL.md"],
+    "piExtensions": ["extensions/pi-evidence/index.ts"]
+  },
+  "presentation": {
+    "defaultLocale": "zh-CN",
+    "locales": {
+      "zh-CN": { "name": "数据取证分析", "description": "检查工作区 CSV，按条件分组统计，保存查询依据并复算核验。" },
+      "en-US": { "name": "Evidence Analysis", "description": "Inspect, filter and aggregate a workspace CSV, then reproduce the results from a saved query." }
+    }
+  }
+}

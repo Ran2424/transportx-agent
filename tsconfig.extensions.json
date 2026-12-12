@@ -11,9 +11,11 @@
     "allowImportingTsExtensions": true
   },
   "include": [
-    "modules/**/extensions/**/*.ts",
+    "modules/capabilities/**/extensions/**/*.ts",
+    "modules/official/**/extensions/**/*.ts",
+    "modules/optional/evidence-analysis/extensions/**/*.ts",
+    "modules/optional/traffic-simulation/extensions/**/*.ts",
     "src/contracts/**/*.ts",
     "src/contracts/**/*.mts"
-  ],
-  "exclude": ["modules/optional"]
+  ]
 }

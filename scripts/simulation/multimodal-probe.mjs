@@ -33,7 +33,7 @@ for (const name of profiles) {
   const outputRoot = path.join(root, name); fs.mkdirSync(outputRoot);
   const job = createJob(document.configuration, { network, inputRoot: root, outputRoot, sumo: path.resolve(moduleRoot, runtime.executables.sumo.path), projData: path.resolve(moduleRoot, runtime.projData), runId: name });
   const jobFile = path.join(root, name + '-job.json'); fs.writeFileSync(jobFile, JSON.stringify(job));
-  await runner.run(path.resolve('modules/capabilities/traffic-simulation/scripts/compute.py'), [jobFile], { cwd: root, envMode: 'replace', env: { PYTHONPATH: path.resolve(moduleRoot, runtime.pythonPath) }, timeoutMs: 65_000, processWeight: 2, maxBuffer: 65536 });
+  await runner.run(path.resolve('modules/optional/traffic-simulation/scripts/compute.py'), [jobFile], { cwd: root, envMode: 'replace', env: { PYTHONPATH: path.resolve(moduleRoot, runtime.pythonPath) }, timeoutMs: 65_000, processWeight: 2, maxBuffer: 65536 });
   const verified = verifyResult(outputRoot, job, sha256(fs.readFileSync(jobFile)));
   const { result, events, blocks } = verified;
   assert.equal(result.metrics.service.totalTravelers, document.configuration.coordination.travelers.length);

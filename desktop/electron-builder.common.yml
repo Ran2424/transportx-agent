@@ -26,9 +26,6 @@ files:
   - "!modules/installable/**"
   - "!modules/shared/**"
   - "!modules/optional/**"
-  - "!modules/capabilities/traffic-simulation/scripts/**"
-  - "!modules/capabilities/traffic-simulation/skill/**"
-  - "!modules/capabilities/traffic-simulation/extensions/pi-traffic-simulation/index.ts"
   - "!modules/capabilities/cad/extensions/pi-cad/index.ts"
   - "!modules/official/module-authoring/extensions/pi-module-package/index.ts"
   - "!modules/capabilities/citation/extensions/pi-citation/index.ts"
@@ -42,7 +39,7 @@ files:
     to: modules
     filter:
       - "**/*"
-      - "!capabilities/traffic-simulation/**"
+      - "!optional/**"
   - src/contracts/**
   - src/server/prompts/**
 extraResources:
@@ -50,5 +47,3 @@ extraResources:
     to: runtime-manifest.json
   - from: desktop/build/runtimes/python
     to: runtimes/python
-  - from: desktop/build/builtin-modules
-    to: builtin-modules
