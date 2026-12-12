@@ -1,6 +1,6 @@
 const { test } = require('node:test') as typeof import('node:test');
 
-test('Bridge capabilities refuse regressed revisions and diagnose incompatible envelopes', async () => {
+test('Bridge capabilities refuse regressed revisions and diagnose incompatible envelopes', async (t) => {
   const assert = require('node:assert/strict');
   const fs = require('node:fs');
   const path = require('node:path');
@@ -9,10 +9,15 @@ test('Bridge capabilities refuse regressed revisions and diagnose incompatible e
   assert.equal(require('../../bin/tool-contracts.js').readToolContract(__dirname, 'com.transportx.citation'), null, 'legacy modules do not require new optional metadata');
   // Deliberate conformance capture imports only explicitly selected built
   // packages. Host discovery itself continues to read static metadata only.
-  const { CORE_TOOL_BINDINGS, canonicalToolSchema } = require('../../bin/contracts/tool-interface.js');
+  const { CORE_TOOL_BINDINGS, canonicalToolSchema, coreModulePath } = require('../../bin/contracts/tool-interface.js');
   for (const [moduleId, bindings] of Object.entries(CORE_TOOL_BINDINGS) as Array<[string, any[]]>) {
-    const directory = moduleId.slice('com.transportx.'.length);
-    const packageRoot = path.resolve(__dirname, '../../dist/tool-modules', directory);
+    const directory = coreModulePath(moduleId);
+    const packageRoot = path.resolve(__dirname, '../../dist/tool-modules', path.basename(directory));
+    if (directory.startsWith('optional/') && !fs.existsSync(path.resolve(__dirname, '../../modules', directory))) {
+      assert.ok(!fs.existsSync(packageRoot), 'absent optional sources must leave no stale bundle');
+      t.diagnostic(`${moduleId}: optional source absent, no extension registration to compare`);
+      continue;
+    }
     const manifest = JSON.parse(fs.readFileSync(path.join(packageRoot, 'manifest.json'), 'utf8'));
     const registered: any[] = [];
     const extension = await import(require('node:url').pathToFileURL(path.join(packageRoot, manifest.entrypoints.piExtensions[0])).href);
