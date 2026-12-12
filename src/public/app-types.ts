@@ -146,14 +146,11 @@ export type MessageContentBlock = {
 };
 
 export type AppMessage = {
-  delivery?: unknown;
-  evidenceCompletion?: unknown;
   workingDurationMs?: number;
   stopReason?: string;
   errorMessage?: string;
   id?: string;
   role?: string;
-  display?: boolean;
   content?: string | MessageContentBlock[];
   usage?: UsageRecord;
   attachmentIds?: string[];
