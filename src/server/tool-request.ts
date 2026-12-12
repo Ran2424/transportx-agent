@@ -1,19 +1,12 @@
-import path from 'node:path';
-import { APP_PATHS } from './config.js';
-import { readToolContract } from './tool-contracts.js';
-import { coreModulePath, type ToolInterfaceContract } from '../contracts/tool-interface.js';
+import { CORE_TOOL_BINDINGS, type ToolInterfaceContract } from '../contracts/tool-interface.js';
 
 // Fixed, platform-reviewed operations use platform-owned definitions. Installed
 // package declarations cannot weaken an operation's final input validation.
-const inputContracts = new Map<string, ToolInterfaceContract>();
+const inputContracts: ToolInterfaceContract[] = require('./host-tool-contracts.json');
 export function approvedHostToolContract(moduleId: string, toolId?: string) {
-  const key = `${moduleId}:${toolId || 'primary'}`;
-  let contract = inputContracts.get(key);
-  if (!contract) {
-    contract = readToolContract(path.join(APP_PATHS.appRoot, 'modules', coreModulePath(moduleId)), moduleId, toolId)!;
-    if (!contract) throw new Error('No approved Host Tool Contract');
-    inputContracts.set(key, contract);
-  }
+  const id = toolId || CORE_TOOL_BINDINGS[moduleId]?.[0]?.toolId;
+  const contract = inputContracts.find(item => item.moduleId === moduleId && item.toolId === id);
+  if (!contract) throw new Error('No approved Host Tool Contract');
   return contract;
 }
 

@@ -44,4 +44,8 @@ function moveTree(source, destination) {
 moveTree(nestedRoot, outputRoot);
 fs.rmSync(nestedRoot, { recursive: true, force: true });
 
-if (target === 'server') fs.writeFileSync(path.join(outputRoot, 'host-platform.json'), JSON.stringify(HOST_PLATFORM_OPERATIONS));
+if (target === 'server') {
+  const { coreToolContracts } = await import('../src/contracts/tool-definitions.mts');
+  fs.writeFileSync(path.join(outputRoot, 'host-tool-contracts.json'), JSON.stringify(coreToolContracts));
+  fs.writeFileSync(path.join(outputRoot, 'host-platform.json'), JSON.stringify(HOST_PLATFORM_OPERATIONS));
+}

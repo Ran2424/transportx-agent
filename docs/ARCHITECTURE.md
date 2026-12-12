@@ -499,7 +499,7 @@ desktop/electron-builder.yml
                                   按 Profile 注入产物命名、更新源与发布说明
 ```
 
-`npm run build` 按 Server → public 共享代码 → React/Vite → Desktop 顺序构建。`postbuild-layout.mjs` 整理 Server/public 的契约导入路径并生成 Host 平台操作表；Geo runtime 在 React/Vite 阶段打包。安装包将内置 `modules/**` 与 `src/contracts/**` 解包到 `app.asar.unpacked`，供 Pi 加载及用户在系统文件管理器打开模块目录；`modules/installable/**` 排除在包外。
+`npm run build` 按 Server → public 共享代码 → React/Vite → Desktop 顺序构建。`postbuild-layout.mjs` 整理 Server/public 的契约导入路径，生成 Host 平台操作表和工具校验契约 `bin/host-tool-contracts.json`。Host 可在没有可选模块源码的环境中校验已批准的操作。Geo runtime 在 React/Vite 阶段打包。桌面安装包将内置模块与 `src/contracts/**` 解包到 `app.asar.unpacked`，供 Pi 加载及用户在系统文件管理器打开模块目录。桌面和 npm 分发包均排除 `modules/optional/**` 和 `modules/installable/**`。可选模块独立分发，通过现有安装和会话装配流程加载。
 
 `npm run desktop:pack` 在目标平台运行同一入口：
 
