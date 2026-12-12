@@ -103,6 +103,11 @@ test/baselines/screenshots/*.png
 # 用户本地可安装模块不写入仓库
 modules/installable/
 
+# 本地可选模块默认不入库，仅跟踪独立分发的官方模块源码
+/modules/optional/*
+!/modules/optional/evidence-analysis/
+!/modules/optional/traffic-simulation/
+
 # CAD generated assets
 test/cad/out/
 src/web/public/workers/

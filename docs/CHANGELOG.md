@@ -73,6 +73,8 @@
 
 ### Changed
 
+- Git 默认忽略 `modules/optional/` 下的本地模块，继续跟踪独立分发的交通仿真和数据取证分析源码。虹桥夜间合成示例改为本地提供，专项验收和单独打包通过 `TRANSPORTX_SIMULATION_DEMO_MODULE` 指定目录。
+
 - 桌面和 npm 分发包统一排除 `modules/optional/**` 及其扩展产物。交通仿真单独分发，Host 从平台构建产物读取工具校验契约。
 
 - 将 Host 认证、Pi 运行与事件投影、会话作业和部分领域路由拆分。Browser Kernel 按会话与平台提供命令端口，Geo 场景、发布和交互各自维护契约。
