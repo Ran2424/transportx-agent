@@ -12,9 +12,20 @@ test('Desktop updates, shutdown and packaged runtimes enforce lifecycle and plat
   assert.ok(builder.asarUnpack.includes('src/contracts/**'), 'unpacked extensions retain their relative contract imports');
   assert.ok(builder.asarUnpack.includes('dist/web/fonts/native/**'), 'external Python can read physical plotting fonts');
   assert.ok(builder.asarUnpack.includes('dist/module-extensions/**'), 'remapped bundled entries must also be unpacked by their source path');
+  assert.ok(builder.files.includes('!modules/optional/**'));
+  assert.ok(require('../../package.json').files.includes('!modules/optional/**'));
+  assert.ok(!fs.existsSync('dist/module-extensions/optional'));
+  assert.ok(!builder.extraResources.some((resource: any) => resource.to === 'builtin-modules'));
   const { CORE_TOOL_BINDINGS, coreModulePath } = require('../../bin/contracts/tool-interface.js');
   for (const moduleId of Object.keys(CORE_TOOL_BINDINGS)) {
     const directory = coreModulePath(moduleId);
+    if (directory.startsWith('optional/')) {
+      const { approvedHostToolContract } = require('../../bin/tool-request.js');
+      for (const binding of CORE_TOOL_BINDINGS[moduleId]) {
+        assert.equal(approvedHostToolContract(moduleId, binding.toolId).piName, binding.piName);
+      }
+      continue;
+    }
     const manifest = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'modules', directory, 'manifest.json'), 'utf8'));
     for (const entry of manifest.entrypoints.piExtensions) {
       assert.ok(builder.files.includes(`!modules/${directory}/${entry}`), `${moduleId}: exclude the source entry so only the mapped bundle targets its packaged path`);
